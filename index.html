@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Um convite especial 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Tela preta inicial: some em 3s -->
+  <div id="intro" aria-hidden="true"></div>
+  <!-- Corações e estrelas (gerados pelo JS) -->
+  <div id="deco" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- TELA 1 -->
+    <section class="tela" id="tela1" aria-labelledby="t1">
+      <img class="gato" src="assets/images/gato-pidao.svg" alt="Gatinho em pixel art fazendo carinha de pidão">
+      <h1 id="t1">Você quer ir em um encontro?</h1>
+      <div class="botoes">
+        <button type="button" class="btn" id="btnSim">Sim</button>
+        <div class="linha-nao">
+          <button type="button" class="btn" id="btnNao">Não</button>
+          <span id="msgNao" class="msg-nao" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2 -->
+    <section class="tela" id="tela2" aria-labelledby="t2" hidden>
+      <img class="gato" src="assets/images/gato-chorando-de-felicidade.svg" alt="Gatinho em pixel art com cara triste, mas chorando de felicidade">
+      <h1 id="t2">AÊEEE! 😭🙏</h1>
+      <p class="subtitulo">Muito obrigado por você ter dito sim.</p>
+      <button type="button" class="btn" data-ir="3">Aperte para continuar →</button>
+    </section>
+
+    <!-- TELA 3 -->
+    <section class="tela" id="tela3" aria-labelledby="t3" hidden>
+      <img class="gato" src="assets/images/gato-ansioso.svg" alt="Gatinho em pixel art ansioso, esperando a escolha da data">
+      <h1 id="t3">Escolha uma data</h1>
+      <p class="subtitulo">Escolha que dia fica melhor para você.</p>
+      <!-- O input nativo fica transparente sobre o botão: tocar no botão abre o calendário -->
+      <div class="btn seletor-data" id="wrapData">
+        <span>Selecionar data</span>
+        <input type="date" id="inputData" aria-label="Selecionar data">
+      </div>
+      <p class="data-escolhida" id="dataEscolhida" aria-live="polite"></p>
+      <button type="button" class="btn" id="btnData" disabled>Continuar →</button>
+    </section>
+
+    <!-- TELA 4 -->
+    <section class="tela" id="tela4" aria-labelledby="t4" hidden>
+      <div class="par-gatos">
+        <img class="gato gato-peq" src="assets/images/gato-feliz.svg" alt="Gatinho feliz e engraçado à esquerda">
+        <img class="gato gato-peq espelho" src="assets/images/gato-feliz.svg" alt="Gatinho feliz e engraçado à direita">
+      </div>
+      <h1 id="t4">O que você gostaria de fazer?</h1>
+      <div class="grade" role="group" aria-label="Atividades">
+        <button type="button" class="btn opcao" aria-pressed="false" data-id="jogos">🎮 Tarde de jogos</button>
+        <button type="button" class="btn opcao" aria-pressed="false" data-id="filmes">🎬 Noite de filmes</button>
+        <button type="button" class="btn opcao" aria-pressed="false" data-id="cafe">☕ Café da tarde</button>
+        <button type="button" class="btn opcao" aria-pressed="false" data-id="ufpe">🌳 Passeio na UFPE</button>
+        <button type="button" class="btn opcao" aria-pressed="false" data-id="comer">🍕 Comer em algum lugar</button>
+        <button type="button" class="btn opcao" aria-pressed="false" data-id="especial">✨ Passeio especial</button>
+      </div>
+      <p class="detalhe" id="detalheOpcao" aria-live="polite"></p>
+      <div class="area-especial" id="areaEspecial" aria-hidden="true">
+        <div class="area-interna">
+          <label for="txtEspecial" class="rotulo">Qual passeio você gostaria?</label>
+          <textarea id="txtEspecial" rows="3" maxlength="200" placeholder="Descreva como seria seu passeio especial..." disabled></textarea>
+          <span class="contador" id="contador">0/11</span>
+        </div>
+      </div>
+      <button type="button" class="btn" id="btnAtividade" disabled>Encontro marcado →</button>
+    </section>
+
+    <!-- TELA 5 -->
+    <section class="tela" id="tela5" aria-labelledby="t5" hidden>
+      <img class="gato gato-grande" src="assets/images/gatos-abracando.svg" alt="Dois gatinhos em pixel art se abraçando, felizes">
+      <h1 id="t5">TEMOS UM ENCONTRO! 💗</h1>
+      <p class="subtitulo">Agora é oficial! Mal posso esperar.</p>
+      <!-- Cartões apenas informativos (não clicáveis) -->
+      <div class="cartao" id="cartaoData"></div>
+      <div class="cartao" id="cartaoPlano"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
