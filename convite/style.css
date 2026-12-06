@@ -1,0 +1,144 @@
+/* ===== FONTE (troca centralizada) =====
+   1) Coloque o arquivo em assets/fonts/
+   2) Ajuste o nome/caminho no @font-face
+   3) Ajuste --fonte em :root se mudar o nome da família */
+@font-face {
+  font-family: 'NomeDaFonte';
+  src: url('./assets/fonts/fonte.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --rosa-muito-claro: #FDEFF5;
+  --rosa-claro: #F8D5E5;
+  --rosa-pastel: #EFB8CF;
+  --rosa-medio: #D96B9B;
+  --rosa-escuro: #9E4266;
+  --rosa-avermelhado: #C94A74;
+  --vermelho-coracao: #D94764;
+  --vermelho-escuro: #A82F4F; /* subtítulos: tom mais escuro do título */
+  --branco: #FFFFFF;
+  --sombra: 5px;
+
+  --fonte: 'NomeDaFonte', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; font-family: var(--fonte); }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: var(--rosa-claro) url('assets/images/fundo.svg') center / cover no-repeat;
+  image-rendering: pixelated;
+  color: var(--vermelho-coracao);
+}
+img { image-rendering: pixelated; max-width: 100%; }
+
+/* ===== Intro preta ===== */
+#intro {
+  position: fixed; inset: 0; background: #000; z-index: 100;
+  opacity: 1; transition: opacity 3s ease; pointer-events: none;
+}
+#intro.some { opacity: 0; }
+
+/* ===== Decoração ===== */
+#deco { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#deco img { position: absolute; animation: pisca 3s ease-in-out infinite; }
+@keyframes pisca { 0%,100% { opacity: .9; transform: translateY(0); } 50% { opacity: .45; transform: translateY(-6px); } }
+
+/* ===== Layout ===== */
+#app {
+  position: relative; z-index: 1; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center; padding: 20px 16px;
+}
+.tela {
+  width: 100%; max-width: 560px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.tela.visivel { opacity: 1; transform: none; }
+.tela[hidden] { display: none; }
+
+.gato { width: min(52vw, 220px); height: auto; }
+.gato-peq { width: min(30vw, 130px); }
+.gato-grande { width: min(86vw, 400px); }
+.par-gatos { display: flex; justify-content: space-between; width: 100%; }
+.espelho { transform: scaleX(-1); }
+
+h1 {
+  margin: 0; font-size: clamp(1.5rem, 6vw, 2.3rem); line-height: 1.2; font-weight: normal;
+  color: var(--vermelho-coracao); text-shadow: 0 3px 0 var(--branco);
+}
+.subtitulo { margin: 0; font-size: clamp(1rem, 3.8vw, 1.25rem); color: var(--vermelho-escuro); text-shadow: 0 2px 0 var(--branco); }
+
+/* ===== Botões ===== */
+.btn {
+  background: var(--branco); color: var(--vermelho-coracao);
+  border: 3px solid var(--vermelho-coracao); border-radius: 0;
+  box-shadow: 0 var(--sombra) 0 var(--vermelho-coracao); /* sombra só embaixo */
+  padding: .7em 1.2em; font-size: 1.1rem; cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  max-width: 100%;
+}
+.btn:hover:not(:disabled) { background: var(--rosa-muito-claro); }
+.btn:active:not(:disabled), .btn[aria-pressed="true"], .seletor-data:active {
+  transform: translateY(var(--sombra)); box-shadow: 0 0 0 var(--vermelho-coracao);
+}
+.btn:disabled {
+  background: var(--rosa-pastel); color: var(--rosa-escuro); border-color: var(--rosa-medio);
+  box-shadow: 0 var(--sombra) 0 var(--rosa-medio); opacity: .6; cursor: not-allowed;
+}
+.btn:focus-visible, .seletor-data:focus-within, textarea:focus-visible { outline: 3px dashed var(--rosa-escuro); outline-offset: 4px; }
+
+/* Tela 1 */
+.botoes { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+#btnSim {
+  --n: 0; /* aumenta a cada "Não" (definido no JS) */
+  font-size: min(calc(1.1rem + var(--n) * .28rem), 3.4rem);
+  padding: calc(.5em + var(--n) * .05em) calc(1em + var(--n) * .1em);
+  transition: font-size .3s ease, padding .3s ease, transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.linha-nao { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.msg-nao { color: var(--vermelho-escuro); font-size: 1rem; max-width: 100%; text-shadow: 0 2px 0 var(--branco); }
+.msg-nao.pop { animation: pop .3s ease; }
+@keyframes pop { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+/* Tela 3 */
+.seletor-data { position: relative; display: inline-block; }
+.seletor-data input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.data-escolhida { min-height: 1.4em; margin: 0; color: var(--vermelho-escuro); text-shadow: 0 2px 0 var(--branco); text-transform: capitalize; }
+
+/* Tela 4 */
+.grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; width: 100%; }
+@media (min-width: 700px) { .tela { max-width: 720px; } .grade { grid-template-columns: repeat(3, 1fr); } }
+.opcao { padding: .8em .5em; font-size: 1rem; }
+.detalhe { margin: 0; min-height: 3em; font-size: .95rem; color: var(--vermelho-escuro); text-shadow: 0 2px 0 var(--branco); }
+
+.area-especial {
+  width: 100%; max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height .4s ease, opacity .3s ease;
+}
+.area-especial.aberta { max-height: 260px; opacity: 1; }
+.area-interna { display: flex; flex-direction: column; gap: 8px; padding: 6px 4px 10px; }
+.rotulo { color: var(--vermelho-coracao); font-size: 1.15rem; text-shadow: 0 2px 0 var(--branco); }
+textarea {
+  width: 100%; resize: none; padding: .6em; font-size: 1rem; color: var(--vermelho-escuro);
+  background: var(--branco); border: 3px solid var(--vermelho-coracao); border-radius: 0;
+}
+textarea::placeholder { color: var(--rosa-medio); }
+.contador { align-self: flex-end; font-size: .85rem; color: var(--vermelho-escuro); }
+
+/* Tela 5 */
+.cartao {
+  width: 100%; background: var(--branco); color: var(--vermelho-coracao);
+  border: 3px solid var(--vermelho-coracao); border-radius: 0;
+  box-shadow: 0 var(--sombra) 0 var(--vermelho-coracao);
+  padding: .8em 1em; font-size: 1.05rem; overflow-wrap: anywhere; user-select: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+}
