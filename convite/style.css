@@ -3,7 +3,7 @@
    2) Ajuste o nome/caminho no @font-face
    3) Ajuste --fonte em :root se mudar o nome da família */
 @font-face {
-  font-family: 'NomeDaFonte';
+  font-family: 'Minecraft';
   src: url('./assets/fonts/Minecraft.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
@@ -22,7 +22,7 @@
   --branco: #FFFFFF;
   --sombra: 5px;
 
-  --fonte: 'NomeDaFonte', 'Courier New', monospace;
+  --fonte: 'Minecraft', 'Courier New', monospace;
 }
 
 * { box-sizing: border-box; font-family: var(--fonte); }
